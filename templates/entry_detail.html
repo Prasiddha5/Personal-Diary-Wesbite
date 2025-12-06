@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+<div class="row">
+    <div class="col">
+        <div class="post">
+            <div class="date">{{ entry.published_at }}</div>
+            <h1>
+                <a href="#" class="text-decoration-none fst-italic">{{ post.title }}</a>
+            </h1>
+            {% if request.user.is_authenticated %}
+            <div class="date author">@{{ entry.user.username }}</div>
+            <p>{{ entry.content|linebreaksbr }}</p>
+        </div>
+            <div class="mt-2 my-2">
+                <a href="{% url 'entry_update' entry.pk %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'entry_delete' entry.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+            
+            {% endif %}
+            
+    </div>
+</div>
+</div>
+{% endblock content %}

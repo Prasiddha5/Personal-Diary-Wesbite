@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero text-white text-center d-flex align-items-center" 
+         style="min-height: 100vh; background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);">
+  <div class="container py-5">
+    
+    <!-- Headline -->
+    <h1 class="display-2 fw-bold mb-4 animate__animated animate__fadeInDown">
+      ✨ Your Personal Diary in the Cloud
+    </h1>
+    
+    <!-- Subtext -->
+    <p class="lead mb-5 fs-4 animate__animated animate__fadeInUp">
+      Reflect daily, write securely, and track your emotional growth — anytime, anywhere.
+    </p>
+    
+    <!-- CTA -->
+    <a href="#" class="btn btn-light btn-lg px-5 py-3 shadow-lg rounded-pill fw-semibold">
+      📝 Start Writing for Free
+    </a>
+    
+    <!-- Small Note -->
+    <p class="mt-4 small opacity-75">
+      🔒 No credit card required · 100% Private & Encrypted
+    </p>
+  </div>
+</section>
+
+
+<!-- About Section -->
+<section id="about" class="about py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Text Content -->
+      <div class="col-md-6">
+        <h2 class="fw-bold mb-4">About <span class="text-primary">MyDiary</span></h2>
+        <p class="text-muted">
+          MyDiary is your safe, private space to capture thoughts, emotions, and daily reflections.
+          Your entries are <strong>encrypted, secure, and always accessible</strong> across devices.
+        </p>
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2">🌐 Access from anywhere</li>
+          <li class="mb-2">🔒 100% private and secure entries</li>
+          <li class="mb-2">🗓️ Daily journaling reminders</li>
+          <li class="mb-2">📊 Track moods & habits visually</li>
+          <li class="mb-2">🧠 Boost clarity, focus & mental health</li>
+        </ul>
+      </div>
+      <!-- Image -->
+      <div class="col-md-6 text-center">
+        <img src="https://via.placeholder.com/500x350" 
+             class="img-fluid rounded shadow-sm" 
+             alt="Diary illustration">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5">Why Choose MyDiary?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h3 class="fs-4">📱 Multi-device Access</h3>
+            <p class="text-muted">Log in from phone, tablet, or desktop — your diary goes with you.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h3 class="fs-4">🔐 Encrypted & Private</h3>
+            <p class="text-muted">Your data is yours alone — end-to-end encryption keeps it safe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h3 class="fs-4">📊 Mood Tracking</h3>
+            <p class="text-muted">Visualize your emotions and track progress towards mental clarity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-5">What Our Users Say</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm">
+          <p class="text-muted">“MyDiary has become part of my daily routine. I love how secure and simple it feels.”</p>
+          <h6 class="fw-bold mb-0">– Sarah K.</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm">
+          <p class="text-muted">“It’s like therapy in my pocket. I can reflect on my day anytime I want.”</p>
+          <h6 class="fw-bold mb-0">– David P.</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 border rounded shadow-sm">
+          <p class="text-muted">“Beautiful design, easy to use, and I feel safe writing my deepest thoughts.”</p>
+          <h6 class="fw-bold mb-0">– Emily R.</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Start Your Journaling Journey Today</h2>
+    <p class="mb-4">Join thousands of users who write daily to build clarity, peace, and emotional growth.</p>
+    <a href="#" class="btn btn-light btn-lg shadow-sm">🚀 Get Started for Free</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-4">
+  <div class="container text-center">
+    <p class="mb-1">&copy; 2025 <strong>MyDiary</strong>. All rights reserved.</p>
+    <small>
+      <a href="#" class="text-white-50 me-2">Privacy Policy</a> · 
+      <a href="#" class="text-white-50">Terms of Service</a>
+    </small>
+  </div>
+</footer>
+
+{% endblock content %}

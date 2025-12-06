@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      
+      <!-- Card -->
+      <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-primary text-white text-center py-4 rounded-top">
+          <h2 class="fw-bold mb-0">✍️ New Diary Entry</h2>
+          <p class="mb-0 small">Write your thoughts securely and privately</p>
+        </div>
+
+        <div class="card-body p-4">
+          <!-- Form -->
+          <form action="" method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            
+            <!-- Title Field -->
+            <div class="mb-3">
+              <label for="id_title" class="form-label fw-semibold">Title</label>
+              {{ form.title }}
+            </div>
+
+            <!-- Content Field -->
+            <div class="mb-3">
+              <label for="id_content" class="form-label fw-semibold">Your Thoughts</label>
+              {{ form.content }}
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+              <a href="{% url 'entry_list' %}" class="btn btn-outline-secondary px-4">← Back</a>
+              <button type="submit" class="btn btn-success px-4">💾 Save Entry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}

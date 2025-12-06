@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="fw-bold text-center mb-5">📖 My Diary Entries</h2>
+
+  <div class="row g-4">
+    {% for entry in entries %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            
+            <!-- Title -->
+            <h5 class="card-title">
+              <a href="{% url 'entry_detail' entry.pk %}" 
+                 class="text-decoration-none text-primary fw-bold fst-italic">
+                {{ entry.title }}
+              </a>
+            </h5>
+
+            <!-- Author & Date -->
+            <p class="card-subtitle mb-2 text-muted small">
+              @{{ entry.user.username }} · {{ entry.created_at|date:"M d, Y" }}
+            </p>
+
+            <!-- Content preview -->
+            <p class="card-text text-muted flex-grow-1">
+              {{ entry.content|truncatechars:120 }}
+            </p>
+
+            <!-- Read More button -->
+            <div class="mt-3">
+              <a href="{% url 'entry_detail' entry.pk %}" class="btn btn-outline-primary btn-sm">
+                View More →
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col text-center">
+        <p class="text-muted">No diary entries yet. Start writing your first one!</p>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

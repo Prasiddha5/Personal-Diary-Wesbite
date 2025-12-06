@@ -1,0 +1,82 @@
+{% load static%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Your Diary</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="container">
+        <header class="page-header">
+            <nav class="top-menu">
+                {% if request.user.is_authenticated%}
+                <a href="#" class="btn text-black">
+                    <span class="material-symbols-outlined lg-icons">About Us</span>
+                </a>
+                <a href="#" class="btn text-black">
+                    <span class="material-symbols-outlined lg-icons">Your Journals</span>
+                </a>
+                <a href="#" class="btn text-black">
+                    <span class="material-symbols-outlined lg-icons">Create Post</span>
+                </a>
+                 <form action="#" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn text-black">
+                        <span class="material-symbols-outlined lg-icons">Logout</span>
+                    </button>
+                 </form>
+                {% else %}
+                 <a href="#" class="btn text-black">
+                    <span class="material-symbols-outlined lg-icons">About Us</span>
+                </a>
+                <a href="#" class="btn text-black">
+                    <span class="material-symbols-outlined lg-icons">Login</span>
+                </a>
+                {% endif %}
+
+  </div>
+</nav>
+<section class="hero">
+        <div class="container">
+            <h2>Your Personal Diary, Anywhere.</h2>
+            <p>Write freely, reflect daily, and grow emotionally — securely in the cloud.</p>
+            <a href="/signup" class="btn">Start Writing for Free</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About MyDiary</h2>
+            <p>MyDiary is your safe, private space to express your thoughts, emotions, and daily experiences. Whether you're on your phone, tablet, or computer — your diary entries are always secure, encrypted, and accessible.</p>
+            <ul>
+                <li>🌐 Access from anywhere</li>
+                <li>🔒 Private and secure entries</li>
+                <li>🗓️ Daily journaling reminders</li>
+                <li>📊 Track your moods and habits</li>
+                <li>🧠 Boost mental wellness and clarity</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 MyDiary. All rights reserved.</p>
+        </div>
+    </footer>
+
+{% block content %}
+
+        {% endblock content %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>
